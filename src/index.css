@@ -1,0 +1,468 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+* {
+  /* font-family: "Poppins", "sans-serif"; */
+  /* margin: 0; */
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  background: #090017;
+  color: white;
+  font-size: 1rem;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0825;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #a993fe, #7e61e7);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #7e61e7, #5d43d6);
+}
+
+/* Animation keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(126, 97, 231, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(126, 97, 231, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(126, 97, 231, 0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-custom {
+  animation: pulse 2s infinite;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+/* Menu item styling */
+.menu-item {
+  @apply no-underline text-sm font-medium text-white relative cursor-pointer;
+}
+
+.menu-item::before {
+  content: " ";
+  @apply w-8 h-0.5 bg-gradient-to-r from-[#a993fe] to-[#7e61e7] rounded absolute -bottom-2 opacity-0 -translate-x-6 transition-all duration-300 ease-in-out;
+}
+
+.menu-item:hover::before {
+  @apply w-full translate-x-0 opacity-100;
+}
+
+.contact-btn {
+  @apply text-sm font-medium text-white bg-gradient-to-r from-[#a993fe] to-[#7e61e7] py-2 px-8 border-none outline-[1.5px] outline-transparent rounded-sm cursor-pointer transition-all duration-300 ease-in-out;
+}
+
+.contact-btn:hover {
+  @apply text-[#a993fe] bg-black outline-[1.5px] outline-[#a993fe];
+}
+
+.menu-btn {
+  @apply w-10 h-10 text-2xl md:hidden flex items-center justify-center border-none rounded-md text-white bg-gradient-to-r from-[#a993fe] to-[#7e61e7] transition-all duration-300 ease-in-out;
+}
+
+.menu-btn:hover {
+  @apply text-[#a993fe] bg-black border border-[#a993fe];
+}
+
+/* Add to your global CSS file */
+.text-3\.5xl {
+  font-size: 2.5rem;
+}
+
+.tech-icon {
+  @apply w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 flex items-center justify-center text-center rounded-[0.65rem] border border-[#6852ba] bg-[#130f2a] backdrop-blur-sm;
+  transition: all 0.3s ease;
+}
+
+.tech-icon:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(126, 97, 231, 0.3);
+}
+
+.tech-icon img {
+  @apply w-8 md:w-10 lg:w-12 h-auto transition-all duration-300 ease-in-out;
+}
+
+@media (max-width: 768px) {
+  .flex.items-center.relative {
+    flex-direction: column;
+  }
+  
+  .flex-1.flex.flex-col.items-center.gap-8.mt-20 {
+    margin: 2rem 0;
+  }
+  
+  .flex-1 {
+    text-align: center;
+    margin-top: 3rem;
+  }
+  
+  .hidden.md\:block {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .text-3\.5xl {
+    font-size: 2.2rem;
+    line-height: 3rem;
+  }
+  
+  .flex-1.flex.flex-col.items-center.gap-8.mt-20 {
+    gap: 1rem;
+  }
+  
+  .flex-1.flex.flex-col.items-center.gap-8.mt-20 > div:last-child {
+    gap: 1rem;
+  }
+}
+
+/* Add to your global CSS file */
+.font-helvetica {
+  font-family: helvetica, Arial, sans-serif;
+}
+
+.scale-101 {
+  transform: scale(1.01);
+}
+
+
+@media (max-width: 768px) {
+  .row .col:nth-child(2) {
+    margin-top: 30px;
+  }
+  
+  .box::before {
+    display: none;
+  }
+  
+  .contents {
+    border-left: none !important;
+    padding-left: 0 !important;
+  }
+}
+
+/* Skill card styling */
+.skill-card {
+  @apply bg-[#130f2a] rounded-xl p-5 mx-2.5 my-2 w-[300px] max-w-full border border-[#342864] transition-all duration-300 ease-in-out relative flex justify-center items-center flex-col cursor-pointer box-border;
+  backdrop-filter: blur(10px);
+}
+
+.skill-card:hover {
+  @apply bg-[#1d163d] -translate-y-2;
+  box-shadow: 0 10px 25px rgba(126, 97, 231, 0.2);
+}
+
+.skill-card img {
+  @apply w-12 h-12 mb-2.5 transition-all duration-300 ease-in-out;
+}
+
+.skill-card:hover img {
+  @apply scale-110;
+}
+
+.skill-card h3 {
+  @apply text-lg mb-2.5 text-white uppercase tracking-widest transition-all duration-300 ease-in-out;
+}
+
+.skill-card:hover h3 {
+  @apply text-[#a993fe];
+}
+
+.skill-card p {
+  @apply text-sm leading-normal text-white opacity-0 max-h-0 overflow-hidden text-center transition-all duration-300 ease-in-out;
+}
+
+.skill-card:hover p {
+  @apply opacity-100 max-h-[60px];
+}
+
+@media (max-width: 768px) {
+  .skill-card {
+    @apply w-[calc(100%-40px)];
+  }
+}
+
+/* Project card styling */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.project-card {
+  transition: all 0.4s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(126, 97, 231, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover {
+  background: transparent;
+  outline: 1px solid #a993fe;
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card:hover .project-title {
+  color: #a993fe;
+}
+
+@media (max-width: 768px) {
+  .project-card {
+    margin-bottom: 20px;
+  }
+}
+
+/* Particle background effect */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(126, 97, 231, 0.3);
+  animation: float 6s infinite ease-in-out;
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: rgba(19, 15, 42, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(126, 97, 231, 0.2);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(to right, #a993fe, #7e61e7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+
+/* Skill card styling */
+.skill-card {
+  @apply bg-[#130f2a] rounded-xl p-6 border border-[#342864] transition-all duration-300 ease-in-out relative flex flex-col items-center cursor-pointer;
+  backdrop-filter: blur(10px);
+}
+
+.skill-card:hover {
+  @apply bg-[#1d163d] border-[#a993fe] transform -translate-y-2;
+  box-shadow: 0 10px 25px rgba(126, 97, 231, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .grid.grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  .skill-card {
+    padding: 1rem;
+  }
+  
+  .skill-card h3 {
+    font-size: 0.9rem;
+  }
+  
+  .skill-card p {
+    display: none; /* Hide description on small screens for better layout */
+  }
+}
+
+@media (max-width: 400px) {
+  .grid.grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* Code Snippet Styling */
+.code-snippet {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.code-snippet:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(126, 97, 231, 0.2);
+}
+
+.code-content {
+  line-height: 1.6;
+  color: #a993fe;
+}
+
+.code-content::before {
+  content: "> ";
+  color: #7e61e7;
+}
+
+/* Syntax highlighting for code */
+.code-content .type-animation::before {
+  content: "> ";
+  color: #7e61e7;
+}
+
+.code-content .type-animation {
+  color: #a993fe;
+}
+
+/* Make sure the typing animation has proper styling */
+.TypeAnimation {
+  font-family: 'Fira Code', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
+  min-height: 160px;
+  display: block;
+}
+
+/* Add these media queries for responsiveness */
+@media (max-width: 768px) {
+  .code-snippet {
+    margin-top: 1.5rem;
+  }
+  
+  .code-content {
+    font-size: 0.9rem;
+  }
+  
+  .TypeAnimation {
+    min-height: 140px;
+  }
+}
+
+@media (max-width: 640px) {
+  .code-content {
+    font-size: 0.8rem;
+  }
+  
+  .TypeAnimation {
+    min-height: 120px;
+  }
+}
+
+/* Add a subtle pulsing animation to the code box */
+@keyframes codePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(126, 97, 231, 0.2);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(126, 97, 231, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(126, 97, 231, 0);
+  }
+}
+
+.code-snippet {
+  animation: codePulse 3s infinite;
+}
